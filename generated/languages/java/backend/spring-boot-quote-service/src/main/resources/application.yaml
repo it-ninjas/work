@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: quote
+  devtools:
+    restart:
+      enabled: true
+      additional-paths: src/main/java,src/main/resources
+      exclude: .git/**,.gitignore,node_modules/**
+    livereload:
+      enabled: true
+  # Database connection - defaults align with docker-compose service 'mariadb'
+  datasource:
+    url: jdbc:postgresql://localhost:5432/quotedb
+    username: myuser
+    password: secret
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    # schema generation is handled by Flyway migrations (ddl-auto removed)
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        ddl:
+          auto: none
+  jdbc:
+    show-sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+logging:
+  level:
+    root: INFO
+    org:
+      springframework:
+        security: DEBUG
